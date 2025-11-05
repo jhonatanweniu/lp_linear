@@ -1,7 +1,6 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
 import { Phone, Instagram, MapPin, Mail } from "lucide-react"
 
@@ -13,11 +12,39 @@ export default function Contact() {
     message: "",
   })
 
+  // --- ESTA É A FUNÇÃO ATUALIZADA ---
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    console.log("Form submitted:", formData)
+    
+    // Número de telefone da Linear (formato internacional: 55 + DDD + Número)
+    const phoneNumber = "556498167518" 
+    
+    // Cria a mensagem formatada
+    const message = `
+Olá, Linear Planejados!
+Gostaria de solicitar um orçamento gratuito.
+
+*Nome:* ${formData.name}
+*Email:* ${formData.email}
+*Telefone:* ${formData.phone}
+
+*Mensagem:*
+${formData.message}
+    `.trim() // .trim() remove espaços extras
+
+    // Codifica a mensagem para ser usada em uma URL
+    const encodedMessage = encodeURIComponent(message)
+    
+    // Cria o link final do WhatsApp
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`
+    
+    // Abre o link em uma nova aba do navegador
+    window.open(whatsappURL, "_blank")
+    
+    // Limpa o formulário após o envio
     setFormData({ name: "", email: "", phone: "", message: "" })
   }
+  // --- FIM DA FUNÇÃO ATUALIZADA ---
 
   return (
     <section id="contact" className="bg-gray-900 py-20">
@@ -80,7 +107,7 @@ export default function Contact() {
                 type="submit"
                 className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded transition-colors"
               >
-                Enviar Mensagem
+                Enviar Mensagem via WhatsApp
               </button>
             </form>
           </div>
@@ -142,13 +169,12 @@ export default function Contact() {
             </div>
 
             {/* Map Placeholder */}
-           {/* Mapa do Google Incorporado */}
             <div className="mt-12 rounded-lg overflow-hidden border border-gray-800 h-64 bg-gray-800">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3785.275684173734!2d-49.22412382392174!3d-18.425787893238063!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94a10dcb4040b5d5%3A0x65ee500bc8544456!2sLinear%20Planejados!5e0!3m2!1spt-BR!2sbr!4v1762270410175!5m2!1spt-BR!2sbr"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3785.275684173734!2d-49.22412382392174!3d-18.425787893238063!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94a10dcb4040b5d5%3A0x65ee500bc8544456!2sLinear%20Planejados!5e0!3m2!1spt-BR!2sbr!4v1762367129980!5m2!1spt-BR!2sbr"
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

@@ -1,5 +1,13 @@
 export default function Hero() {
-  const heroImageUrl = "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/2-lbq7N7jHZQtD3aZOwLC1QSPPPnDaSB.jpg" // Imagem da Cozinha Moderna
+  // Usando a imagem de fundo que definimos anteriormente
+  const heroImageUrl = "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/2-lbq7N7jHZQtD3aZOwLC1QSPPPnDaSB.jpg"
+
+  // Número da Linear e mensagem simples para o botão principal
+  const phoneNumber = "556498167518"
+  const message = "Olá, Linear Planejados! Vi o site de vocês e gostaria de solicitar um orçamento gratuito."
+  
+  // Codifica a mensagem para o link do WhatsApp
+  const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`
 
   return (
     <section 
@@ -25,9 +33,18 @@ export default function Hero() {
         <p className="text-lg md:text-xl text-gray-300 mb-12 max-w-2xl mx-auto text-pretty">
           Há 30 anos em Itumbiara e região, unindo design, qualidade e consultoria de arquitetos em projetos 3D.
         </p>
-        <button className="bg-red-600 hover:bg-red-700 text-white font-semibold py-4 px-10 text-lg transition-colors rounded">
+        
+        {/* --- ESTE É O BLOCO ATUALIZADO --- */}
+        <a 
+          href={whatsappURL}
+          target="_blank" // Abre o WhatsApp em uma nova aba
+          rel="noopener noreferrer"
+          className="bg-red-600 hover:bg-red-700 text-white font-semibold py-4 px-10 text-lg transition-colors rounded"
+        >
           Solicite seu Orçamento Gratuito
-        </button>
+        </a>
+        {/* --- FIM DO BLOCO ATUALIZADO --- */}
+        
       </div>
     </section>
   )
